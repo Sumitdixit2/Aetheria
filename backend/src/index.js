@@ -22,7 +22,7 @@ const apiKey = process.env.GEMINI_API_KEY;
 if (!apiKey) {
   console.warn('WARNING: GEMINI_API_KEY is not set. The recommendations endpoint will fail.');
 }
-const ai = new GoogleGenAI({ apiKey });
+const ai = new GoogleGenAI({ apiKey, apiVersion: 'v1beta' });
 
 // Serve static files from the React frontend build in production
 const frontendDistPath = path.join(__dirname, '../../frontend/dist');
